@@ -61,7 +61,8 @@ DEFAULTS = {
         "instagram":     {"enabled": False, "lang": "en", "slots": ["18:30"], "spotlight_slots": []},
         "bluesky":       {"enabled": False, "lang": "en", "slots": ["15:00"], "spotlight_slots": ["21:00"]},
         "mastodon":      {"enabled": False, "lang": "en", "slots": ["15:30"], "spotlight_slots": ["21:30"]},
-        "facebook_group": {"enabled": True, "lang": "he", "slots": ["20:00"], "spotlight_slots": [], "manual": True},
+        "facebook_group": {"enabled": True, "lang": "he", "slots": ["20:00"], "spotlight_slots": [], "manual": True,
+                           "browser": True},   # no API: posted through a visible Chrome with the saved login; browser=False -> manual paste
     },
 }
 

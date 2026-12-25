@@ -18,8 +18,8 @@
       help: 'Use your handle and an App Password created under Settings > Privacy and security. Never use your main password.' },
     { key: 'mastodon', label: 'Mastodon', secrets: [['mastodon_base_url', 'Instance URL (https://...)', false], ['mastodon_token', 'Access token', true]],
       help: 'Instance URL starting with https:// and an access token with the write:statuses scope.' },
-    { key: 'facebook_group', label: 'Facebook Group (manual)', secrets: [],
-      help: 'Facebook has no API for groups. The dashboard prepares the text and you paste it yourself; it appears under Posts as manual.' },
+    { key: 'facebook_group', label: 'Facebook Group (browser)', secrets: [],
+      help: 'Facebook has no API for groups. The autopilot opens Chrome with your saved Facebook login and posts for you. If that fails it appears under Posts as manual. To refresh the login run: python session_manager.py facebook' },
   ];
   const CH_LABEL = Object.fromEntries(CHANNELS.map((c) => [c.key, c.label]));
   const PICK_LABEL = { planned: 'Needs attention', approved: 'Approved', published: 'Published', skipped: 'Skipped' };
@@ -352,7 +352,7 @@
         const manual = c.key === 'facebook_group';
         return el('li', null, el('strong', { class: 'grow', text: c.label }),
           badge(conf.enabled ? 'Enabled' : 'Off', conf.enabled ? 's-yes' : 's-cancelled'),
-          manual ? badge('Manual', 's-manual') : badge((ov.ready || {})[c.key] ? 'Credentials set' : 'Not set', (ov.ready || {})[c.key] ? 's-yes' : 's-no'),
+          manual ? badge('Browser', 's-manual') : badge((ov.ready || {})[c.key] ? 'Credentials set' : 'Not set', (ov.ready || {})[c.key] ? 's-yes' : 's-no'),
           el('a', { href: '#channels', text: 'Set up' }));
       })));
 

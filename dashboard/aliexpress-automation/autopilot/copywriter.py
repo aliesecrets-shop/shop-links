@@ -317,10 +317,12 @@ def compose(channel: str, kind: str, pick: dict, items: list, cfg: dict, variant
             lines += ["", more, link, "", disc]
         elif channel == "facebook_page":
             short = "\n".join(rtl_line(f"{it['short_name']} · {money(it['price'])}", lang) for it in items[:3])
-            lines = [hook, short]
+            top = items[0]                               # tracking links are very long: show one, the page has the rest
+            lines = [hook, "", short]
             if cl:
                 lines.append(cl)
-            lines += [f"Prices checked {date} and may change.", "", disc]
+            lines += ["", f"Top find: {top['short_name']}", top["tracking_url"], "",
+                      f"All items and buy buttons: {link}", f"Prices checked {date} and may change.", "", disc]
             if tags:
                 lines += ["", tags]
         elif channel == "instagram":
@@ -355,7 +357,7 @@ def gate(text: str, channel: str, kind: str, items: list, cfg: dict, lang: str, 
     if DISCLOSURE[lang] not in text and DISCLOSURE_SHORT[lang] not in text:
         fails.append("missing disclosure")
     urls = URL.findall(text)
-    link_in_caption = not (kind == "pick" and channel in ("instagram", "facebook_page"))
+    link_in_caption = not (kind == "pick" and channel == "instagram")
     if link_in_caption and not urls and not (kind == "spotlight" and channel == "instagram"):
         fails.append("missing link")
     site_host = urlparse(cfg["site_base_url"]).netloc

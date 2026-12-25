@@ -70,6 +70,9 @@ def send_due(now=None) -> int:
                 store.log("warn", f"{ch} post {post['id']} rate limited; moved to manual posting")
             elif e.uncertain:
                 store.run("UPDATE posts SET status='uncertain', error=?, attempts=attempts+1 WHERE id=?", (err, post["id"]))
+            elif ch == "facebook_group" and (e.config or post["attempts"] + 1 >= MAX_ATTEMPTS):
+                store.run("UPDATE posts SET status='manual', error=?, attempts=attempts+1 WHERE id=?", (err, post["id"]))
+                store.log("warn", f"facebook_group post {post['id']} could not be automated; left for manual posting")
             elif e.config:
                 store.run("UPDATE posts SET status='failed', error=?, attempts=attempts+1 WHERE id=?", (err, post["id"]))
             else:

@@ -197,5 +197,10 @@ def mastodon(post: dict, cfg: dict):
     return str(_json(r).get("id", ""))
 
 
+def facebook_group(post: dict, cfg: dict):
+    from . import group_poster                  # imported late: group_poster needs SendError from this module
+    return group_poster.send(post, cfg)
+
+
 SENDERS = {"telegram": telegram, "facebook_page": facebook_page, "instagram": instagram,
-           "bluesky": bluesky, "mastodon": mastodon}
+           "bluesky": bluesky, "mastodon": mastodon, "facebook_group": facebook_group}

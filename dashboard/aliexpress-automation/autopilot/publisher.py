@@ -107,7 +107,8 @@ def queue_posts(pick: dict, cfg: dict, now=None) -> int:
             fails = W.gate(c["text"], channel, kind, use, cfg, c["lang"])
             if channel == "instagram" and not c["image_url"]:
                 fails.append("no image")
-            status = "blocked" if fails else ("manual" if ch.get("manual") else "queued")
+            manual = ch.get("manual") and not ch.get("browser")
+            status = "blocked" if fails else ("manual" if manual else "queued")
             try:
                 store.run(
                     "INSERT INTO posts(pick_id, channel, kind, lang, item_id, scheduled_at, status, text, image_url, link, "
