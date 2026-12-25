@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /all/
+Sitemap: https://aliesecrets-shop.github.io/shop-links/sitemap.xml
