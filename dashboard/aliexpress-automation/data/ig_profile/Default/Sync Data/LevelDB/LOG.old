@@ -1,3 +1,5 @@
-2026/11/03-16:19:49.759 c3c Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/11/03-16:19:49.759 c3c Recovering log #3
-2026/11/03-16:19:49.760 c3c Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Sync Data\LevelDB/000003.log 
+2026/12/25-19:54:40.565 b910 Recovering log #3
+2026/12/25-19:54:40.565 b910 Level-0 table #3: started
+2026/12/25-19:54:40.567 b910 Level-0 table #3: 178 bytes OK
+2026/12/25-19:54:40.579 b910 Delete type=0 #3
+2026/12/25-19:54:40.579 b910 Delete type=3 #1

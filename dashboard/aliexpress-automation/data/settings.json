@@ -1,5 +1,4 @@
 {
-  "telegram_bot_token": "",
   "telegram_channel_id": "@shoppsecrets",
   "affiliate_tag": "shoppsecrets",
   "schedule_interval_minutes": 30,
@@ -29,6 +28,5 @@
   ],
   "caption_template_en": "🔗 Direct Link: {link}\n🔥 Code: {code} 👇\n\n{emoji} {title}\n\n💰 Original Price: {original_price}\n🔥 Sale Price: {price}\n📉 Discount: {discount}\n\n🛍️ View all deals on our site: https://aliesecrets-shop.github.io/shop-links/",
   "caption_template": "🔗 קישור ישיר: {link}\n🔥 קוד פריט: {code} 👇\n\n{emoji} {title}\n\n💰 מחיר מקורי: {original_price}\n🔥 מחיר סופי: {price}\n📉 הנחה: {discount}\n\n🛍️ לכל המבצעים שלנו: https://aliesecrets-shop.github.io/shop-links/",
-  "github_repo": "aliesecrets-shop/shop-links",
-  "github_token": ""
+  "github_repo": "aliesecrets-shop/shop-links"
 }

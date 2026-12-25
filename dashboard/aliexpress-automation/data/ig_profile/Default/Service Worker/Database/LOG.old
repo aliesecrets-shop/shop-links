@@ -1,3 +1,14 @@
-2026/11/03-16:19:49.760 7200 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Service Worker\Database/MANIFEST-000001
-2026/11/03-16:19:49.760 7200 Recovering log #74
-2026/11/03-16:19:49.762 7200 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Service Worker\Database/000074.log 
+2026/12/25-19:54:40.567 af9c Recovering log #74
+2026/12/25-19:54:40.568 af9c Level-0 table #77: started
+2026/12/25-19:54:40.576 af9c Level-0 table #77: 79201 bytes OK
+2026/12/25-19:54:40.581 af9c Delete type=0 #74
+2026/12/25-19:54:40.581 af9c Delete type=3 #1
+2026/12/25-19:54:40.581 6a68 Compacting 4@0 + 1@1 files
+2026/12/25-19:54:40.584 6a68 Generated table #79@0: 9 keys, 774 bytes
+2026/12/25-19:54:40.584 6a68 Compacted 4@0 + 1@1 files => 774 bytes
+2026/12/25-19:54:40.585 6a68 compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/12/25-19:54:40.585 6a68 Delete type=2 #66
+2026/12/25-19:54:40.585 6a68 Delete type=2 #69
+2026/12/25-19:54:40.585 6a68 Delete type=2 #72
+2026/12/25-19:54:40.585 6a68 Delete type=2 #75
+2026/12/25-19:54:40.585 6a68 Delete type=2 #77

@@ -1,3 +1,5 @@
-2026/11/03-16:22:29.245 96f0 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\Site Characteristics Database/MANIFEST-000001
-2026/11/03-16:22:29.245 96f0 Recovering log #3
-2026/11/03-16:22:29.248 96f0 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\Site Characteristics Database/000003.log 
+2026/12/25-23:54:58.944 f368 Recovering log #17
+2026/12/25-23:54:58.944 f368 Level-0 table #19: started
+2026/12/25-23:54:58.946 f368 Level-0 table #19: 168 bytes OK
+2026/12/25-23:54:58.951 f368 Delete type=0 #17
+2026/12/25-23:54:58.951 f368 Delete type=3 #15

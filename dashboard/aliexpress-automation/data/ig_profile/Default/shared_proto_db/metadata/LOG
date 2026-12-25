@@ -1,3 +1,5 @@
-2026/11/03-16:24:09.836 7a64 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/11/03-16:24:09.836 7a64 Recovering log #3
-2026/11/03-16:24:09.837 7a64 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\shared_proto_db\metadata/000003.log 
+2026/12/25-19:58:02.529 9278 Recovering log #4
+2026/12/25-19:58:02.529 9278 Level-0 table #6: started
+2026/12/25-19:58:02.530 9278 Level-0 table #6: 124 bytes OK
+2026/12/25-19:58:02.536 9278 Delete type=0 #4
+2026/12/25-19:58:02.536 9278 Delete type=3 #2

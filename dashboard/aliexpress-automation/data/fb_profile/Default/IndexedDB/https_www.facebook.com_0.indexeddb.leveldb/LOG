@@ -1,3 +1,12 @@
-2026/11/03-16:22:30.307 52c4 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\IndexedDB\https_www.facebook.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/11/03-16:22:30.308 52c4 Recovering log #12
-2026/11/03-16:22:30.317 52c4 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\IndexedDB\https_www.facebook.com_0.indexeddb.leveldb/000012.log 
+2026/12/25-23:55:00.055 f2f4 Recovering log #32
+2026/12/25-23:55:00.055 f2f4 Level-0 table #35: started
+2026/12/25-23:55:00.056 f2f4 Level-0 table #35: 8544 bytes OK
+2026/12/25-23:55:00.059 f2f4 Delete type=0 #32
+2026/12/25-23:55:00.059 f2f4 Delete type=3 #30
+2026/12/25-23:55:00.328 d190 Moved #35 to level-1 8544 bytes OK: files[ 0 1 1 0 0 0 0 ]
+2026/12/25-23:55:01.204 d190 Compacting 1@1 + 1@2 files
+2026/12/25-23:55:01.206 d190 Generated table #37@1: 4154 keys, 118841 bytes
+2026/12/25-23:55:01.206 d190 Compacted 1@1 + 1@2 files => 118841 bytes
+2026/12/25-23:55:01.207 d190 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/25-23:55:01.207 d190 Delete type=2 #33
+2026/12/25-23:55:01.207 d190 Delete type=2 #35

@@ -1,8 +1,8 @@
 @echo off
-title AliExpress Affiliate Automation
+title Ali Secrets Affiliate Autopilot
 echo.
 echo ============================================================
-echo    AliExpress Affiliate Automation - Starting...
+echo    Ali Secrets Affiliate Autopilot - Starting...
 echo ============================================================
 echo.
 
@@ -18,15 +18,13 @@ if not exist "venv\Scripts\activate.bat" (
     exit /b 1
 )
 
-REM --- Activate the virtual environment ---
-call venv\Scripts\activate.bat
-
-echo    Dashboard: http://localhost:8000
+echo    Dashboard: http://127.0.0.1:8000
 echo    Press Ctrl+C to stop the server.
 echo.
 echo ============================================================
 echo.
 
-python app_main.py
+call venv\Scripts\activate.bat
+python -m autopilot
 
 pause

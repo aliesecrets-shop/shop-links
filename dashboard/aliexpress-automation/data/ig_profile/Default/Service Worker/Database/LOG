@@ -1,3 +1,5 @@
-2026/11/03-16:24:09.747 9004 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Service Worker\Database/MANIFEST-000001
-2026/11/03-16:24:09.747 9004 Recovering log #74
-2026/11/03-16:24:09.748 9004 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Service Worker\Database/000074.log 
+2026/12/25-19:58:02.431 cd7c Recovering log #78
+2026/12/25-19:58:02.432 cd7c Level-0 table #81: started
+2026/12/25-19:58:02.432 cd7c Level-0 table #81: 940 bytes OK
+2026/12/25-19:58:02.437 cd7c Delete type=0 #78
+2026/12/25-19:58:02.437 cd7c Delete type=3 #76

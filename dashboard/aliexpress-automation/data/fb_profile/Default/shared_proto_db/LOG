@@ -1,3 +1,13 @@
-2026/11/03-16:22:29.330 bb14 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\shared_proto_db/MANIFEST-000001
-2026/11/03-16:22:29.330 bb14 Recovering log #943
-2026/11/03-16:22:29.330 bb14 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\fb_profile\Default\shared_proto_db/000943.log 
+2026/12/25-23:54:59.038 d190 Recovering log #961
+2026/12/25-23:54:59.038 d190 Level-0 table #963: started
+2026/12/25-23:54:59.039 d190 Level-0 table #963: 8405 bytes OK
+2026/12/25-23:54:59.043 d190 Delete type=0 #961
+2026/12/25-23:54:59.043 d190 Delete type=3 #959
+2026/12/25-23:54:59.043 f2f4 Compacting 4@0 + 0@1 files
+2026/12/25-23:54:59.045 f2f4 Generated table #965@0: 593 keys, 24320 bytes
+2026/12/25-23:54:59.045 f2f4 Compacted 4@0 + 0@1 files => 24320 bytes
+2026/12/25-23:54:59.046 f2f4 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/25-23:54:59.046 f2f4 Delete type=2 #954
+2026/12/25-23:54:59.046 f2f4 Delete type=2 #957
+2026/12/25-23:54:59.046 f2f4 Delete type=2 #960
+2026/12/25-23:54:59.046 f2f4 Delete type=2 #963

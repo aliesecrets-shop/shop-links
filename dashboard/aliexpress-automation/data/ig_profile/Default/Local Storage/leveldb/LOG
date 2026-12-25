@@ -1,3 +1,5 @@
-2026/11/03-16:24:09.776 20f0 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Local Storage\leveldb/MANIFEST-000001
-2026/11/03-16:24:09.777 20f0 Recovering log #516
-2026/11/03-16:24:09.778 20f0 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Local Storage\leveldb/000516.log 
+2026/12/25-19:58:02.462 c804 Recovering log #520
+2026/12/25-19:58:02.463 c804 Level-0 table #522: started
+2026/12/25-19:58:02.465 c804 Level-0 table #522: 1526 bytes OK
+2026/12/25-19:58:02.473 c804 Delete type=0 #520
+2026/12/25-19:58:02.473 c804 Delete type=3 #518

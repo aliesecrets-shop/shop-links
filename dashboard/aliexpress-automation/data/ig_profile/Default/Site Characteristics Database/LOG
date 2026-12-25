@@ -1,3 +1,5 @@
-2026/11/03-16:24:09.750 bb14 Reusing MANIFEST C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Site Characteristics Database/MANIFEST-000001
-2026/11/03-16:24:09.750 bb14 Recovering log #3
-2026/11/03-16:24:09.751 bb14 Reusing old log C:\Users\maike\.gemini\antigravity\scratch\aliexpress-automation\data\ig_profile\Default\Site Characteristics Database/000003.log 
+2026/12/25-19:58:02.436 c810 Recovering log #4
+2026/12/25-19:58:02.436 c810 Level-0 table #6: started
+2026/12/25-19:58:02.437 c810 Level-0 table #6: 171 bytes OK
+2026/12/25-19:58:02.443 c810 Delete type=0 #4
+2026/12/25-19:58:02.443 c810 Delete type=3 #2

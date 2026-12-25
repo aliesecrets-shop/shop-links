@@ -1,8 +1,8 @@
 @echo off
-title AliExpress Affiliate Automation - Setup
+title Ali Secrets Autopilot - Setup
 echo.
 echo ============================================================
-echo    AliExpress Affiliate Automation - First-Time Setup
+echo    Ali Secrets Autopilot - First-Time Setup
 echo ============================================================
 echo.
 
@@ -44,7 +44,7 @@ REM --- Activate the virtual environment ---
 call venv\Scripts\activate.bat
 
 REM --- Upgrade pip ---
-echo [3/5] Upgrading pip and installing dependencies...
+echo [3/4] Upgrading pip and installing dependencies...
 python -m pip install --upgrade pip --quiet
 pip install -r requirements.txt --quiet
 if errorlevel 1 (
@@ -57,33 +57,17 @@ echo       Dependencies installed successfully.
 echo.
 
 REM --- Install Playwright browsers ---
-echo [4/5] Installing Playwright Chromium browser...
-playwright install chromium --with-deps
-if errorlevel 1 (
-    echo WARNING: Playwright browser install may have had issues.
-    echo You can try running this manually: playwright install chromium
-)
-echo.
-
-REM --- Create data directories ---
-echo [5/5] Creating project directories and initializing database...
-if not exist "data" mkdir data
-if not exist "temp_images" mkdir temp_images
-if not exist "static" mkdir static
-
-REM --- Initialize the SQLite DB ---
-python -c "from db_manager import init_db; init_db(); print('       Database initialized successfully.')"
+echo [4/4] The Autopilot initializes its local database on first launch.
 echo.
 
 echo ============================================================
 echo.
-echo    Setup complete! You can now run start.bat to launch
-echo    the dashboard at http://localhost:8000
+echo    Setup complete! Run start.bat to launch
+echo    the local dashboard at http://127.0.0.1:8000
 echo.
 echo    Before your first run, make sure to configure:
-echo    - Telegram Bot Token (from @BotFather)
-echo    - Telegram Channel ID
-echo    - AliExpress Affiliate Tag
+echo    - Import an AliExpress affiliate feed in the Feed tab
+echo    - Configure optional channel credentials in the dashboard
 echo.
 echo    See README.md for detailed instructions.
 echo.
