@@ -4,7 +4,7 @@ ALI Secrets shop
 Static storefront files
 -----------------------
 
-- `index.html` is the published page and includes the 400 curated product cards.
+- `index.html` and `logo.png` live in the repository root (one level up from this folder). `index.html` is the published page and includes the 400 curated product cards. Branch-based Pages and the automation uploader both expect them at the root.
 - `archive/products.json` preserves the 2,809 excluded records from the original catalog.
 - Product codes and AliExpress affiliate URLs are source identifiers. Do not rewrite them when curating or styling products.
 
@@ -13,7 +13,7 @@ Preview locally
 
 From the repository root, serve this folder with Python's built-in static server:
 
-    py -m http.server 8080 --directory "gihub site"
+    py -m http.server 8080
 
 Open `http://localhost:8080`. Stop the server with Ctrl+C. There is no build step or package install.
 

@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "gihub site/index.html"
-      - "gihub site/logo.png"
+      - "index.html"
+      - "logo.png"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
       - name: Stage public files only
         run: |
           mkdir _site
-          cp "gihub site/index.html" "gihub site/logo.png" _site/
+          cp index.html logo.png _site/
 
       - uses: actions/configure-pages@v5
 
