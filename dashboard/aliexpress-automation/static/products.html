@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery — Affiliate Automator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body style="padding: 40px 20px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h1 style="font-size: 2rem;">Product<span>Gallery</span></h1>
+            <a href="/" class="btn btn-outline">← Back to Dashboard</a>
+        </div>
+
+        <div id="products-grid" class="product-grid">
+            <!-- Products will be loaded here -->
+            <p style="color: var(--text-dim);">Loading products...</p>
+        </div>
+    </div>
+
+    <script>
+        let captionTemplateEn = "";
+        let captionTemplateHe = "";
+        const emojis = ["🚀", "🔥", "🛍️", "✔️", "💡", "⚡️"];
+
+        function formatCaption(p, template, currency) {
+            if (!template) return "";
+            let caption = template;
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            caption = caption.replace(/{title}/g, p.title || "");
+            
+            // Smart currency for price
+            const priceStr = p.price ? `${currency}${p.price.toFixed(2)}` : "";
+            const origPriceStr = p.original_price ? `${currency}${p.original_price.toFixed(2)}` : "";
+            
+            caption = caption.replace(/{price}/g, priceStr);
+            caption = caption.replace(/{original_price}/g, origPriceStr);
+            caption = caption.replace(/{discount}/g, p.discount || "");
+            caption = caption.replace(/{link}/g, p.affiliate_link || "");
+            caption = caption.replace(/{emoji}/g, emoji);
+            caption = caption.replace(/{code}/g, p.id || "");
+            return caption;
+        }
+
+        async function loadProducts() {
+            try {
+                // 1. Load Settings for Template
+                const settingsRes = await fetch('/api/settings');
+                const settings = await settingsRes.json();
+                captionTemplateEn = settings.caption_template_en || "";
+                captionTemplateHe = settings.caption_template || "";
+
+                // 2. Load Products
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                const grid = document.getElementById('products-grid');
+                
+                if (products.length === 0) {
+                    grid.innerHTML = '<p style="color: var(--text-dim); text-align: center; grid-column: 1/-1;">No products found. Import some items first!</p>';
+                    return;
+                }
+
+                grid.innerHTML = products.map(p => {
+                    const link = p.affiliate_link || '#';
+                    const img = p.image_url || p.image_path || 'https://placehold.co/400x400?text=Product+Image';
+                    const priceDisplay = p.price ? `₪${p.price.toFixed(2)}` : 'N/A';
+                    
+                    // Use English template if available, else Hebrew
+                    const activeTemplate = captionTemplateEn || captionTemplateHe;
+                    const currency = captionTemplateEn ? "$" : "₪";
+                    const captionHtml = formatCaption(p, activeTemplate, currency).replace(/\n/g, '<br>');
+                    
+                    return `
+                        <div class="product-card">
+                            <img src="${img}" class="product-image" onerror="this.src='https://placehold.co/400x400?text=Error+Loading+Image'">
+                            <div class="product-info">
+                                <div class="product-title">${p.title}</div>
+                                <div class="product-price">${priceDisplay}</div>
+                                
+                                <div class="post-preview-box" style="margin: 15px 0; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; font-size: 0.75rem; color: var(--text-dim); line-height: 1.4; border-left: 3px solid var(--accent-primary);">
+                                    <div style="font-weight: 600; color: var(--text-bright); margin-bottom: 5px; text-transform: uppercase; font-size: 0.65rem;">🇬🇧 English Post Preview</div>
+                                    ${captionHtml || '<i>No template set</i>'}
+                                </div>
+
+                                <a href="${link}" target="_self" class="btn btn-primary" style="width: 100%; justify-content: center;">🔗 View on AliExpress</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Failed to load products:', err);
+                document.getElementById('products-grid').innerHTML = '<p style="color: var(--accent-danger);">Failed to load products. Check console for details.</p>';
+            }
+        }
+        loadProducts();
+    </script>
+</body>
+</html>
