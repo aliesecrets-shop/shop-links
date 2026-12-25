@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AliExpress Automation Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ═══ Header ═══ -->
+        <header class="header">
+            <h1>Affiliate<span>Automator</span></h1>
+            <div class="header-right">
+                <div class="status-pill" id="scheduler-status">
+                    <span class="status-dot inactive" id="status-dot"></span>
+                    <span id="status-text">Scheduler Off</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══ Navigation ═══ -->
+        <div class="nav-wrapper">
+            <nav class="nav">
+                <a href="#" class="active" onclick="showTab('dashboard')" id="nav-dashboard">🏠 Dashboard</a>
+                <a href="/static/products.html" target="_self">📦 View Products</a>
+                <a href="#" onclick="showTab('settings')" id="nav-settings">⚙️ Settings</a>
+                <a href="#" onclick="showTab('logs')" id="nav-logs">📜 Logs</a>
+            </nav>
+        </div>
+
+        <!-- ═══ Stats Grid ═══ -->
+        <div id="tab-dashboard">
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">📦</span>
+                    <span class="stat-value" id="stat-products">0</span>
+                    <span class="stat-label">Total Products</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">🛒</span>
+                    <span class="stat-value" id="stat-posted-products">0</span>
+                    <span class="stat-label">Products Posted</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <span class="stat-value" id="stat-remaining-products">0</span>
+                    <span class="stat-label">Remaining to Post</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">📨</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                    <span class="stat-label">Total Posts Sent</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-value" id="stat-success">0</span>
+                    <span class="stat-label">Successful</span>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-icon">❌</span>
+                    <span class="stat-value" id="stat-failed">0</span>
+                    <span class="stat-label">Failed</span>
+                </div>
+            </div>
+
+            <!-- ═══ Queue Preview ═══ -->
+            <div class="glass-card" style="margin-bottom: 30px;">
+                <div class="card-header">
+                    <h2>🔜 Next in Queue</h2>
+                </div>
+                <div class="card-body" id="preview-list" style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px;">
+                    <p style="color: var(--text-dim);">Fetching queue...</p>
+                </div>
+            </div>
+
+            <!-- ═══ Actions ═══ -->
+            <div class="actions-bar">
+                <button class="btn btn-primary" id="btn-run-now" onclick="runNow()">⚡ Run Cycle Now</button>
+                <button class="btn btn-outline" onclick="toggleScheduler()" id="btn-toggle">▶ Start Scheduler</button>
+            </div>
+
+            <div class="main-grid">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2>📋 Recent Posts</h2>
+                        <button class="btn btn-outline btn-sm" onclick="refreshLogs()">↻</button>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <table id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Telegram</th>
+                                    <th>FB Page</th>
+                                    <th>FB Group</th>
+                                    <th>Instagram</th>
+                                    <th>YouTube</th>
+                                    <th>Last Post</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2>🔄 Live Activity</h2>
+                    </div>
+                    <div class="card-body">
+                        <div id="live-logs" style="font-family: monospace; font-size: 0.8rem; height: 300px; overflow-y: auto; color: var(--text-dim);">
+                            Waiting for activity...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Settings Tab ═══ -->
+        <div id="tab-settings" style="display: none;">
+            <div class="main-grid" style="grid-template-columns: 1fr 450px;">
+                <div class="glass-card">
+                    <div class="card-header"><h2>⚙️ Application Settings</h2></div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Telegram Bot Token</label>
+                            <input type="text" id="cfg-tg-token" placeholder="123456789:ABCDE...">
+                            <div id="tg-token-warning" style="color:var(--accent-danger); font-size: 0.8rem; margin-top: 5px; display: none;">
+                                ⚠️ Token is currently masked/invalid. Please re-enter your FULL token and save.
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Telegram Channel ID</label>
+                            <input type="text" id="cfg-tg-channel" placeholder="@channel">
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <label>Interval (Minutes)</label>
+                                <input type="number" id="cfg-interval" value="60">
+                            </div>
+                            <div>
+                                <label>Products Per Cycle</label>
+                                <input type="number" id="cfg-products" value="3">
+                            </div>
+                        </div>
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <label>Active Start Hour</label>
+                                <select id="cfg-start-hour">
+                                    <option value="0">00:00 (Midnight)</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8" selected>08:00 (8 AM)</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00 (Noon)</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Active End Hour</label>
+                                <select id="cfg-end-hour">
+                                    <option value="0">00:00 (Midnight)</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00 (Noon)</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23" selected>23:00 (11 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Active Days of the Week</label>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-sun" value="sun" checked> Sun</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-mon" value="mon" checked> Mon</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-tue" value="tue" checked> Tue</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-wed" value="wed" checked> Wed</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-thu" value="thu" checked> Thu</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-fri" value="fri" checked> Fri</label>
+                                <label style="font-size:0.85rem;"><input type="checkbox" id="day-sat" value="sat" checked> Sat</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Caption Template</label>
+                            <textarea id="cfg-caption-template" rows="6" oninput="updateCaptionPreview()" placeholder="{emoji} {title} ..."></textarea>
+                            <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 5px;">Tags: {title}, {price}, {original_price}, {discount}, {link}, {emoji}</p>
+                        </div>
+                        <div class="form-group" style="display: flex; gap: 30px;">
+                            <label><input type="checkbox" id="cfg-enable-scraping"> Enable AliExpress Scraping</label>
+                            <label><input type="checkbox" id="cfg-headless-mode" checked> Headless Mode (Hide Browser)</label>
+                        </div>
+                        <div class="form-group">
+                            <label>Product File Path (CSV/Excel)</label>
+                            <input type="text" id="csv-path" placeholder="C:\Users\maike\Downloads\products.csv">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 30px;">
+                            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+                            <button class="btn btn-secondary" onclick="apiPost('/api/test-post/facebook').then(r => showToast(r.message, 'success')).catch(e => showToast(e.message, 'error'))" style="background: rgba(24, 119, 242, 0.2); border-color: #1877f2; color: #1877f2;">Test Facebook Post</button>
+                            <button class="btn btn-outline" onclick="importCSV()">📂 Import Products Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="margin-top: 30px;">
+                    <div class="card-header"><h2>🔗 Accounts & Tools</h2></div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <button class="btn btn-outline btn-sm" onclick="reauth('facebook')">🔵 Re-auth FB</button>
+                            <button class="btn btn-outline btn-sm" onclick="reauth('instagram')">📸 Re-auth IG</button>
+                            <button class="btn btn-outline btn-sm" onclick="testTelegram()">🤖 Test Telegram</button>
+                            <button class="btn btn-outline btn-sm" onclick="testPostPlatform('all')">🧪 Test Post All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header"><h2>📝 Caption Preview</h2></div>
+                    <div class="card-body">
+                        <div id="caption-preview" class="preview-pane">
+                            Your caption will appear here...
+                        </div>
+                        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 24px 0;">
+                        <div class="dangerous-zone">
+                            <h3>⚠️ Danger Zone</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 15px;">Irreversible actions.</p>
+                            <button class="btn btn-danger btn-sm" onclick="clearDatabase()">🗑️ Clear All Products from DB</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ Full Logs Tab ═══ -->
+        <div id="tab-logs" style="display: none;">
+            <div class="glass-card">
+                <div class="card-header"><h2>📜 System Logs</h2></div>
+                <div class="card-body">
+                    <div id="full-logs-viewer" style="font-family: monospace; padding: 20px; background: #000; border-radius: 8px; height: 600px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/app.js?v=4"></script>
+</body>
+</html>
