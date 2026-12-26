@@ -1,3 +1,6 @@
+# The dashboard/app lives in the private repo aliesecrets-shop/ali-secrets-app, never here.
+dashboard/
+
 # Local runtime state and credentials (already tracked files need separate cleanup).
 **/data/
 **/temp_images/
