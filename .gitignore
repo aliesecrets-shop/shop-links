@@ -1,5 +1,9 @@
 # The dashboard/app lives in the private repo aliesecrets-shop/ali-secrets-app, never here.
 dashboard/
+autopilot/
+data/
+sessions/
+.vscode/
 
 # Local runtime state and credentials (already tracked files need separate cleanup).
 **/data/
@@ -16,6 +20,15 @@ dashboard/
 **/*storage_state.json
 **/*_profile/
 **/autopilot_secrets.json
+**/*secrets*.json
+**/settings.json
+**/*_settings.json
+**/*cookies*.json
+**/*token*
+**/*.sqlite-journal
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
 **/logs/
 **/*.log
 **/*.dmp
