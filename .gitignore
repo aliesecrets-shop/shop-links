@@ -13,6 +13,13 @@
 **/*storage_state.json
 **/*_profile/
 **/autopilot_secrets.json
+**/logs/
+**/*.log
+**/*.dmp
+**/*.pem
+**/*.key
+**/*.p12
+**/.venv/
 .env
 .env.*
 !.env.example
