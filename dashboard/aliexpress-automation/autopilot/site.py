@@ -48,6 +48,7 @@ ol.items{list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}
 .reasons{margin:6px 0;padding-inline-start:18px;color:var(--muted);font-size:.9rem}
 .buy{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
 .buy:hover{background:var(--accent-dark)}.code{color:var(--muted);font-size:.8rem;margin-inline-start:10px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 section.block{margin:28px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .chips a{display:inline-block;padding:7px 13px;border:1px solid #b9c0bc;border-radius:999px;text-decoration:none;color:var(--ink)}
 .share a{margin-inline-end:14px}
@@ -111,7 +112,7 @@ T = {
 <p class="price"><bdi dir="ltr">{{ it.price_text }}</bdi></p>
 <p>{{ it.caption }}</p>
 {% if it.reasons %}<ul class="reasons">{% for r in it.reasons %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
-<a class="buy" href="{{ it.tracking_url }}" rel="{{ rel }}" target="_blank">{{ ui.view }}<span class="sr" style="position:absolute;left:-9999px"> {{ it.short_name }}</span></a>
+<a class="buy" href="{{ it.tracking_url }}" rel="{{ rel }}" target="_blank">{{ ui.view }}<span class="sr"> {{ it.short_name }}</span></a>
 <span class="code">{{ ui.code }} {{ it.id[-6:] }}</span></div></li>
 {% endfor %}</ol>
 <section class="block"><h2>{{ ui.how_title }}</h2><p>{{ ui.how_body }}</p></section>
